@@ -4,11 +4,9 @@
 
 Tonie DANZA tracks playback on a Toniebox and previews low-battery alerts. It saves playback events locally, in Supabase, or both. It never records audio.
 
-[Windows setup](#windows-setup) · [Raspberry Pi setup](docs/PI_SETUP.md) · [Update a Pi](docs/PI_SETUP.md#update-an-existing-playback-service) · [Optional Supabase setup](docs/SUPABASE_SETUP.md)
+[Quick start](#quick-start) · [Compatibility](#compatibility) · [Windows setup](#windows-setup) · [Raspberry Pi setup](docs/PI_SETUP.md) · [Update a Pi](docs/PI_SETUP.md#update-an-existing-playback-service) · [Optional Supabase setup](docs/SUPABASE_SETUP.md)
 
-**Compatibility.** Streaming requires exactly one Toniebox on your account and the `tngSettings` feature. [Check your account](#check-your-first-playback) before recording. Toniebox Lite support is unconfirmed.
-
-This unofficial project reads from Tonies using your account. It never sends device commands. Changes to the Tonies login or event format may interrupt recording.
+Tonie DANZA is an independent, unofficial project. It is not affiliated with, sponsored by or endorsed by Tonies. It reads from Tonies using your account and never sends device commands. Changes to the Tonies login or event format may interrupt recording.
 
 | Feature | What to expect |
 | --- | --- |
@@ -16,6 +14,36 @@ This unofficial project reads from Tonies using your account. It never sends dev
 | Battery | Local alert previews for two recipients. No WhatsApp messages are sent. |
 | History | Daily files and optional PostgreSQL storage. No automatic backfill, rankings or deletion. |
 | Titles | Supabase can store standard Tonie titles and Creative Tonie names. The recorder doesn't look up individual track titles. |
+
+## Quick start
+
+With Git installed, clone the repository on your Windows PC or Raspberry Pi.
+
+```bash
+git clone https://github.com/wildman082/tonie-danza.git
+cd tonie-danza
+```
+
+Choose how you want to run the recorder:
+
+- **Windows:** Follow the [Windows setup](#windows-setup) to create a virtual environment, run offline tests and check live playback.
+- **Raspberry Pi:** Follow the [Pi setup guide](docs/PI_SETUP.md) to install a native Python service that starts at boot and runs independently of an SSH session.
+- **Storage:** Start with [local playback recordings](#local-playback-recordings), or follow the [Supabase guide](docs/SUPABASE_SETUP.md) to save selected playback events to a private database. Supabase is optional.
+
+Before going live, configure your credentials in the private TOML file as described in your platform's setup guide. Keep the example configuration blank.
+
+## Compatibility
+
+Streaming requires exactly one Toniebox on your account and the `tngSettings` feature. [Check your account](#check-your-first-playback) before recording.
+
+| Hardware or platform | Reported testing and support |
+| --- | --- |
+| Toniebox | Live testing succeeded on one box reporting `tngSettings`; the exact model was not independently identified. Compatibility with Toniebox 1, Toniebox 2 and Toniebox Lite has not been separately established. |
+| Windows x64 | Development and live playback, authentication and Supabase tests were performed on CPython 3.14. Use the pinned Windows requirements. |
+| Raspberry Pi OS | Live playback recording and Supabase writes were confirmed under systemd on Raspberry Pi OS 11 (Bullseye), 32-bit (armhf). The Pi guide targets CPython 3.11–3.14 on armhf and arm64; not every combination has been tested. |
+| Other Linux distributions, macOS | Not tested. Platform-specific package hashes and setup steps may differ. |
+
+Other Toniebox models, firmware versions and account configurations may behave differently. A successful box discovery alone does not prove that playback or battery events are available.
 
 ## Windows setup
 
@@ -169,6 +197,14 @@ The recorder signs in at `login.tonies.com`, queries `api.tonie.cloud` and subsc
 | [SupabaseFunctions.py](SupabaseFunctions.py) | Restricted database connection and event writes |
 | [CreatePlaybackSchema.sql](CreatePlaybackSchema.sql) | One-time database setup |
 | [TestPlaybackSchema.sql](TestPlaybackSchema.sql) | Synthetic write and permissions test with rollback |
+
+## Acknowledgments
+
+Thanks to [Raphzer/tonies-api](https://github.com/Raphzer/tonies-api) for informing the Tonies authentication, API and MQTT protocol research (reviewed revision: [`da89e5d`](https://github.com/Raphzer/tonies-api/tree/da89e5d70f06ff49e49aec4df1302fae8ae3604c), [Apache License 2.0](https://github.com/Raphzer/tonies-api/blob/da89e5d70f06ff49e49aec4df1302fae8ae3604c/LICENSE)). Tonie DANZA does not require the upstream SDK as a runtime dependency.
+
+## Security
+
+See the [security policy](SECURITY.md) for private vulnerability reporting and guidance on redacting sensitive information.
 
 ## License
 
