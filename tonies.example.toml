@@ -1,0 +1,31 @@
+# Copy this file to secrets/tonies.toml before entering credentials.
+# Enter your Tonies email and password in the private copy, above [monitor].
+username = ""
+password = ""
+
+# All intervals are in whole seconds.
+[monitor]
+timeoutSeconds = 10
+sampleSeconds = 45
+catalogCooldownSeconds = 60
+
+# For --live --watch, uncomment enabled and record below to save local files.
+# In watch mode, enabled overrides the corresponding --playback or --battery flag.
+[playback]
+# enabled = true
+# record = true
+# supabase = false
+
+# Uncomment enabled here to preview alerts. Use two distinct aliases.
+[battery]
+# enabled = true
+low = 20
+reset = 30
+recipients = ["first", "second"]
+
+# Optional. Follow docs/SUPABASE_SETUP.md before enabling database writes.
+# Use the restricted writer password here.
+# [supabase]
+# projectRef = ""
+# host = ""
+# password = ""

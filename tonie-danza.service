@@ -1,0 +1,25 @@
+[Unit]
+Description=Tonie DANZA playback and battery monitor
+Wants=network-online.target
+After=network-online.target time-sync.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=toniedanza
+Group=toniedanza
+WorkingDirectory=/opt/tonie-danza
+ExecStart=/opt/tonie-danza/.venv/bin/python -B -u /opt/tonie-danza/CheckToniebox.py --live --watch
+Restart=on-failure
+RestartSec=60s
+RestartPreventExitStatus=1 2
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tonie-danza/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
